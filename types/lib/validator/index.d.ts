@@ -61,6 +61,7 @@ export declare function validateGeneratedBom(bomJson: object): Promise<{
  *   deepValid: boolean,
  *   validationErrors: Array<{ stage: string, message: string }>,
  *   cryptoRefErrors: Array<{ path: string, ref: string }>,
+ *   duplicateRefErrors: Array<{ path: string, ref: string }>,
  *   readLosses: Array<{ pointer: string, reason: string }>,
  *   signatureVerified: boolean | null,
  *   signatureDetails: object | null,
@@ -90,6 +91,10 @@ export declare function validateBomAdvanced(bomJson: object, options?: {
         message: string;
     }>;
     cryptoRefErrors: Array<{
+        path: string;
+        ref: string;
+    }>;
+    duplicateRefErrors: Array<{
         path: string;
         ref: string;
     }>;

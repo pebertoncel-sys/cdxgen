@@ -359,6 +359,13 @@ for (const { path: refPath, ref } of report.cryptoRefErrors || []) {
     ),
   );
 }
+for (const { path: refPath, ref } of report.duplicateRefErrors || []) {
+  console.error(
+    escapeControlCharacters(
+      `cdx-validate: duplicate bom-ref at ${refPath}: ${ref}`,
+    ),
+  );
+}
 // The deep checks and compliance rules read the 1.x-shaped model of a 2.0
 // input; the losses name the parts of the input they never saw. stderr,
 // because stdout may carry the json or sarif report.

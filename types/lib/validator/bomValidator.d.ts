@@ -30,6 +30,21 @@ export declare const validateMetadata: (bomJson: object) => boolean;
  */
 export declare const validatePurls: (bomJson: object) => boolean;
 /**
+ * Find every component whose bom-ref an earlier component in the component
+ * tree already carries. The CycloneDX schema says every bom-ref must be unique
+ * within the BOM, but JSON Schema cannot express that. metadata.tools
+ * components legitimately repeat a ref from the component list, so only
+ * `components` and the components nested in them are walked.
+ *
+ * @param {object} bomJson Bom json object
+ * @returns {{path: string, ref: string}[]} each repeat with the JSON path of
+ *   the component that holds it
+ */
+export declare const findDuplicateComponentRefs: (bomJson: object) => {
+    path: string;
+    ref: string;
+}[];
+/**
  * Validate the refs in dependencies block
  *
  * @param {object} bomJson Bom json object
